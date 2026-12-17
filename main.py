@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""Write the entry line for the Just One More Dependency bounty."""
-
+"""Just One More Dependency — one clean sentence justifying one more dependency."""
 import os
 from pathlib import Path
 
 LINE = (
-    "I need one more dependency as a chaperone that pins the others to "
-    "exact versions, because unsupervised caret ranges keep coming home "
-    "with breaking changes."
+    "I need one more dependency, a lockfile therapist that explains why "
+    "214 packages changed overnight and gently asks which of us is "
+    "actually in control."
 )
 
 
 def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
